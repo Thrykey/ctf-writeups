@@ -23,7 +23,7 @@ enter text to encrypt: 2
 encoded cleartext as Hex m: 32
 ciphertext (m ^ e mod n) <c_50>
 ```
-small issue: it treated `2` as ASCII, so it actually encrypted `0x32` (which is 50 in decimal), not `2`. Still works fine, I just have to account for it and divide by `50` at the end instead.
+Small issue: it treated `2` as ASCII, so it actually encrypted `0x32` (which is 50 in decimal), not `2`. Still works fine, I just have to account for it and divide by `50` at the end instead.
 
 Multiplied `password.enc` by that output in Python:
 ```python
@@ -50,4 +50,4 @@ cat secret.txt
 *Additional note: If OpenSSL complains about key derivation, add `-pbkdf2` or `-md sha256`.*
 
 ## Takeaway
-This works because a textbook raw RSA is malleable and deterministic. In real systems, you prevent chosen-ciphertext attacks like this by using proper padding schemes such as **RSA-OAEP** (and also obviously exposing a raw decryption oracle).
+This works because textbook raw RSA is malleable and deterministic. In real systems, you prevent chosen-ciphertext attacks like this by using proper padding schemes such as **RSA-OAEP** (and also obviously not exposing a raw decryption oracle).
