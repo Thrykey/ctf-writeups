@@ -1,4 +1,5 @@
 # rsa_oracle (CyLab Academy)
+**Category:** Crypto | **Technique:** Textbook RSA Multiplicative Homomorphism / Chosen-Ciphertext Attack
 
 ## Initial assessment
 Got two files and a netcat oracle:
@@ -47,3 +48,6 @@ cat secret.txt
 ```
 
 *Additional note: If OpenSSL complains about key derivation, add `-pbkdf2` or `-md sha256`.*
+
+## Takeaway
+This works because a textbook raw RSA is malleable and deterministic. In real systems, you prevent chosen-ciphertext attacks like this by using proper padding schemes such as **RSA-OAEP** (and also obviously exposing a raw decryption oracle).
